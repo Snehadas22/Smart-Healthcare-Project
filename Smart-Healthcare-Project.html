@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart Health Monitoring System</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #3a8aeb;
+    margin: 0;
+    padding: 20px;
+    display: flex; 
+    justify-content: center;
+    background-image: url("data:image/jpeg;base64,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")
+  }
+  .container {
+    max-width: 900px;
+    width: 100%;
+    background: rgb(245, 248, 250);
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #036ca9;
+  }
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    background-color:white;
+    color: #036ca9;
+  }
+  .input-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .input-group > div {
+    flex: 1 1 180px;
+  }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+  button {
+    display: block;
+    width: 100%;
+    background: #007bff;
+    color: white;
+    font-size: 1.1rem;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+  #alert-box {
+    margin-top: 20px;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    display: none;
+  }
+  #alert-box.warning {
+    background-color: #f0ad4e;
+  }
+  #alert-box.danger {
+    background-color: #d9534f;
+  }
+  canvas {
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Smart Health Monitoring System</h1>
+  <h2>Enter Vital Signs</h2>
+  <div class="input-group">
+    <div>
+      <label for="bp">Blood Pressure (mmHg)</label>
+      <input type="number" id="bp" min="40" max="200" placeholder="e.g. 120" />
+    </div>
+    <div>
+      <label for="temp">Body Temperature (°C)</label>
+      <input type="number" id="temp" min="30" max="45" step="0.1" placeholder="e.g. 36.6" />
+    </div>
+    <div>
+      <label for="hr">Heart Rate (bpm)</label>
+      <input type="number" id="hr" min="30" max="200" placeholder="e.g. 75" />
+    </div>
+    <div>
+      <label for="glucose">Glucose Level (mg/dL)</label>
+      <input type="number" id="glucose" min="50" max="400" placeholder="e.g. 90" />
+    </div>
+  </div>
+  <button onclick="addVitals()">Add Vitals</button>
+
+  <div id="alert-box"></div>
+
+  <h2>Vitals Trend Chart</h2>
+  <canvas id="vitalsChart" width="860" height="400"></canvas>
+</div>
+
+<!-- Alert sound (tiny beep) -->
+<audio id="alertSound" src="https://www.fesliyanstudios.com/play-mp3/4386"></audio>
+
+<script>
+  const timestamps = [];
+  const bpData = [];
+  const tempData = [];
+  const hrData = [];
+  const glucoseData = [];
+  const ctx = document.getElementById('vitalsChart').getContext('2d');
+  const vitalsChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: timestamps,
+      datasets: [
+        {
+          label: 'Blood Pressure (mmHg)',
+          data: bpData,
+          borderColor: 'red',
+          fill: false,
+          tension: 0.2,
+        },
+        {
+          label: 'Body Temperature (°C)',
+          data: tempData,
+          borderColor: 'orange',
+          fill: false,
+          tension: 0.2,
+        },
+        {
+          label: 'Heart Rate (bpm)',
+          data: hrData,
+          borderColor: 'blue',
+          fill: false,
+          tension: 0.2,
+        },
+        {
+          label: 'Glucose Level (mg/dL)',
+          data: glucoseData,
+          borderColor: 'green',
+          fill: false,
+          tension: 0.2,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      interaction: {
+        mode: 'nearest',
+        intersect: false
+      },
+      scales: {
+        x: {
+          title: { display: true, text: 'Time' }
+        },
+        y: {
+          beginAtZero: false,
+          title: { display: true, text: 'Value' }
+        }
+      }
+    }
+  });
+
+  const alertBox = document.getElementById('alert-box');
+  const alertSound = document.getElementById('alertSound');
+
+  function checkAlerts(bp, temp, hr, glucose) {
+    let alertMessages = [];
+
+    if (bp < 90) alertMessages.push('Low blood pressure detected!');
+    else if (bp > 140) alertMessages.push('High blood pressure detected!');
+
+    if (temp < 36) alertMessages.push('Low body temperature detected!');
+    else if (temp > 38) alertMessages.push('High body temperature (fever) detected!');
+
+    if (hr < 60) alertMessages.push('Low heart rate detected!');
+    else if (hr > 100) alertMessages.push('High heart rate detected!');
+
+    if (glucose < 70) alertMessages.push('Low blood glucose detected!');
+    else if (glucose > 180) alertMessages.push('High blood glucose detected!');
+
+    if (alertMessages.length === 0) {
+      alertBox.style.display = 'none';
+      alertBox.textContent = '';
+      alertBox.className = '';
+    } else {
+      alertBox.style.display = 'block';
+      alertBox.className = 'danger';
+      alertBox.innerHTML = alertMessages.map(msg => `<p>${msg}</p>`).join('');
+      alertSound.currentTime = 0;
+      alertSound.play().catch(e => {
+        console.log('Alert sound play prevented:', e);
+      });
+    }
+  }
+  function addVitals() {
+    const bp = parseInt(document.getElementById('bp').value);
+    const temp = parseFloat(document.getElementById('temp').value);
+    const hr = parseInt(document.getElementById('hr').value);
+    const glucose = parseInt(document.getElementById('glucose').value);
+
+    if (
+      isNaN(bp) || isNaN(temp) || isNaN(hr) || isNaN(glucose) ||
+      bp < 40 || bp > 200 ||
+      temp < 30 || temp > 45 ||
+      hr < 30 || hr > 200 ||
+      glucose < 50 || glucose > 400
+    ) {
+      alert('Please enter valid values in all fields within realistic ranges.');
+      return;
+    }
+    const now = new Date();
+    const timeLabel = now.toLocaleTimeString();
+
+    timestamps.push(timeLabel);
+    bpData.push(bp);
+    tempData.push(temp);
+    hrData.push(hr);
+    glucoseData.push(glucose);
+
+    
+    if (timestamps.length > 10) {
+      timestamps.shift();
+      bpData.shift();
+      tempData.shift();
+      hrData.shift();
+      glucoseData.shift();
+    }
+
+    vitalsChart.update();
+    checkAlerts(bp, temp, hr, glucose);
+    document.getElementById('bp').value = '';
+    document.getElementById('temp').value = '';
+    document.getElementById('hr').value = '';
+    document.getElementById('glucose').value = '';
+  }
+</script>
+
+</body>
+</html>
+
